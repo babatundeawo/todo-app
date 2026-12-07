@@ -21,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check required files
         run: |
           for f in index.html manifest.webmanifest sw.js offline.html icons/icon-192.png icons/icon-512.png; do
