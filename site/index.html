@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Doable – a calm to-do list</title>
+<meta name="description" content="Doable is a fast, private to-do list. Add tasks, tick them off, delete them. Works offline and installs on your phone.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Doable">
+<link rel="canonical" href="https://babatundeawo.github.io/todo-app/">
+<meta property="og:title" content="Doable – a calm to-do list">
+<meta property="og:description" content="Add tasks, tick them off, delete them. Private, offline, installable.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://babatundeawo.github.io/todo-app/">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#new-task">Skip to add a task</a>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Doable</span>
+    </div>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="h">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="18"/><circle id="ring-fill" class="fill" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg>
+        <span id="ring-text">0%</span>
+      </div>
+      <div>
+        <h1 id="h">What needs doing?</h1>
+        <p id="summary" class="muted" aria-live="polite">Nothing yet. Add your first task.</p>
+      </div>
+    </section>
+
+    <form id="add-form" class="add" autocomplete="off">
+      <label class="sr" for="new-task">New task</label>
+      <input id="new-task" name="task" type="text" maxlength="200" placeholder="Add a task…" enterkeyhint="done" required>
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <p id="form-error" class="error" role="alert" hidden></p>
+
+    <div class="tabs" role="group" aria-label="Filter tasks">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="active" aria-pressed="false">To do</button>
+      <button type="button" data-filter="done" aria-pressed="false">Done</button>
+    </div>
+
+    <ul id="list" class="list"></ul>
+    <div id="empty" class="empty" hidden>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/><path d="M22 33l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p id="empty-text">A clear list. A clear mind.</p>
+    </div>
+
+    <div class="foot">
+      <button id="clear-done" class="link" type="button" hidden>Clear completed</button>
+    </div>
+  </main>
+
+  <aside id="install" class="install" hidden>
+    <p id="install-text">Install Doable for one-tap access, even offline.</p>
+    <div>
+      <button id="install-yes" class="btn small" type="button">Install</button>
+      <button id="install-no" class="link" type="button">Not now</button>
+    </div>
+  </aside>
+
+  <footer class="site-foot"><p>Your tasks stay on this device. Nothing is sent anywhere.</p></footer>
+</div>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

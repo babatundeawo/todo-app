@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://babatundeawo.github.io/todo-app/sitemap.xml
